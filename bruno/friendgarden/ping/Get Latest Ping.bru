@@ -1,11 +1,11 @@
 meta {
-  name: Hello World
+  name: Get Latest Ping
   type: http
-  seq: 1
+  seq: 3
 }
 
 get {
-  url: /
+  url: {{api}}/ping/latest
   body: none
   auth: inherit
 }
