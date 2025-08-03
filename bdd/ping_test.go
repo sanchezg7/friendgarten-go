@@ -1,6 +1,7 @@
-package main
+package bdd
 
 import (
+	"context"
 	"testing"
 
 	"github.com/cucumber/godog"
@@ -8,6 +9,18 @@ import (
 
 // pingCtxKey is the key used to store the available godogs in the context.Context.
 type pingCtxKey struct{}
+
+func givenLatestPingEndpoint(ctx context.Context) (context.Context, error) {
+	return context.WithValue(ctx, pingCtxKey{}, "latest ping endpoint"), nil
+}
+
+func getLatestPing(ctx context.Context) (context.Context, error) {
+	return ctx, nil
+}
+
+func thenStatusOk(ctx context.Context) (context.Context, error) {
+	return ctx, nil
+}
 
 func TestPing(t *testing.T) {
 	suite := godog.TestSuite{
@@ -25,7 +38,7 @@ func TestPing(t *testing.T) {
 }
 
 func InitScenarioPing(sc *godog.ScenarioContext) {
-	sc.Step(`^there are (\d+) godogs$`, thereAreGodogs)
-	sc.Step(`^I eat (\d+)$`, iEat)
-	sc.Step(`^there should be (\d+) remaining$`, thereShouldBeRemaining)
+	sc.Step(`^the latest ping endpoint$`, givenLatestPingEndpoint)
+	sc.Step(`^get latest ping$`, getLatestPing)
+	sc.Step(`^then status Ok$`, thenStatusOk)
 }
