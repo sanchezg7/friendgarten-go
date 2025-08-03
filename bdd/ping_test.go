@@ -2,6 +2,7 @@ package bdd
 
 import (
 	"context"
+	"github.com/gin-gonic/gin"
 	"testing"
 
 	"github.com/cucumber/godog"
@@ -11,6 +12,8 @@ import (
 type pingCtxKey struct{}
 
 func givenLatestPingEndpoint(ctx context.Context) (context.Context, error) {
+	router := gin.Default()
+	setupGetLatestPing(router)
 	return context.WithValue(ctx, pingCtxKey{}, "latest ping endpoint"), nil
 }
 

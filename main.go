@@ -4,6 +4,7 @@ import "fmt"
 import (
 	"github.com/gin-gonic/gin"
 	"net/http"
+	"thinking-of-u-go/internal/feature/ping"
 )
 
 func main() {
@@ -15,10 +16,7 @@ func main() {
 		})
 	})
 
-	router.GET("/ping/latest", func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{
-			"message": "Latest notification.",
-		})
-	})
+	pingController := ping.NewController()
+	pingController.RegisterRoutes(router)
 	router.Run(":8080")
 }
