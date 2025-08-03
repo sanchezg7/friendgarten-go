@@ -23,3 +23,9 @@ go test -v ./bdd
 ```
 
 We use [Resty](https://github.com/go-resty/resty?tab=readme-ov-file) as a client to make calls
+
+# Database
+GORM
+```bash
+go get -u gorm.io/gorm
+```
