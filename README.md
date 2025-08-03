@@ -21,3 +21,5 @@ Behavior driven testing using [godog](https://github.com/cucumber/godog?tab=read
 ```
 go test -v ./bdd
 ```
+
+We use [Resty](https://github.com/go-resty/resty?tab=readme-ov-file) as a client to make calls
