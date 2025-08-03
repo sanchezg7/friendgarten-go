@@ -49,7 +49,7 @@ func TestFeatures(t *testing.T) {
 		ScenarioInitializer: InitializeScenario,
 		Options: &godog.Options{
 			Format:   "pretty",
-			Paths:    []string{"features"},
+			Paths:    []string{"features/godogs"},
 			TestingT: t, // Testing instance that will run subtests.
 		},
 	}

@@ -15,3 +15,9 @@ internal/
 ```
 Each feature slice decides for itself how to best implement the solution. The goal is to allow for agility and not focus on premature code optimization via code reusability.
 Discovery of re-usable code will go in the `lib` folder.
+
+# Testing
+Behavior driven testing using [godog](https://github.com/cucumber/godog?tab=readme-ov-file)
+```
+go test -v ./bdd
+```
