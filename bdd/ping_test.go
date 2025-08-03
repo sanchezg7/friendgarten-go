@@ -9,9 +9,9 @@ import (
 // pingCtxKey is the key used to store the available godogs in the context.Context.
 type pingCtxKey struct{}
 
-func PingTestFeatures(t *testing.T) {
+func TestPing(t *testing.T) {
 	suite := godog.TestSuite{
-		ScenarioInitializer: PingInitializeScenario,
+		ScenarioInitializer: InitScenarioPing,
 		Options: &godog.Options{
 			Format:   "pretty",
 			Paths:    []string{"features/ping"},
@@ -24,7 +24,7 @@ func PingTestFeatures(t *testing.T) {
 	}
 }
 
-func PingInitializeScenario(sc *godog.ScenarioContext) {
+func InitScenarioPing(sc *godog.ScenarioContext) {
 	sc.Step(`^there are (\d+) godogs$`, thereAreGodogs)
 	sc.Step(`^I eat (\d+)$`, iEat)
 	sc.Step(`^there should be (\d+) remaining$`, thereShouldBeRemaining)
