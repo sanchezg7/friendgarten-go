@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "friendgarden",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
