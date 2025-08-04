@@ -51,3 +51,4 @@ debug/
 
 # Air live reload
 tmp/
+data/
