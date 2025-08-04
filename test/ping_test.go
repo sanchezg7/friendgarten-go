@@ -1,4 +1,4 @@
-package bdd
+package test
 
 import (
 	"context"
@@ -69,6 +69,30 @@ func thenStatusOk(ctx context.Context) (context.Context, error) {
 	return ctx, nil
 }
 
+func aCraftedPing() error {
+	return godog.ErrPending
+}
+
+func aScheduledPing() error {
+	return godog.ErrPending
+}
+
+func pingProcessTimeRecorded() error {
+	return godog.ErrPending
+}
+
+func pingScheduleRecordIsCreated() error {
+	return godog.ErrPending
+}
+
+func processPing() error {
+	return godog.ErrPending
+}
+
+func schedulePing() error {
+	return godog.ErrPending
+}
+
 func TestPing(t *testing.T) {
 	suite := godog.TestSuite{
 		ScenarioInitializer: InitScenarioPing,
@@ -85,6 +109,12 @@ func TestPing(t *testing.T) {
 }
 
 func InitScenarioPing(sc *godog.ScenarioContext) {
+	sc.Step(`^a crafted ping$`, aCraftedPing)
+	sc.Step(`^a scheduled ping$`, aScheduledPing)
+	sc.Step(`^ping process time recorded$`, pingProcessTimeRecorded)
+	sc.Step(`^ping schedule record is created$`, pingScheduleRecordIsCreated)
+	sc.Step(`^process ping$`, processPing)
+	sc.Step(`^schedule ping$`, schedulePing)
 	sc.Step(`^the latest ping endpoint$`, givenLatestPingEndpoint)
 	sc.Step(`^get latest ping$`, getLatestPing)
 	sc.Step(`^then status Ok$`, thenStatusOk)

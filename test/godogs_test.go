@@ -1,4 +1,4 @@
-package bdd
+package test
 
 import (
 	"context"
@@ -46,7 +46,7 @@ func thereShouldBeRemaining(ctx context.Context, remaining int) error {
 
 func TestGodogExampleFeature(t *testing.T) {
 	suite := godog.TestSuite{
-		ScenarioInitializer: InitializeScenario,
+		ScenarioInitializer: InitializeScenarioExample,
 		Options: &godog.Options{
 			Format:   "pretty",
 			Paths:    []string{"features/godogs"},
@@ -59,7 +59,7 @@ func TestGodogExampleFeature(t *testing.T) {
 	}
 }
 
-func InitializeScenario(sc *godog.ScenarioContext) {
+func InitializeScenarioExample(sc *godog.ScenarioContext) {
 	sc.Step(`^there are (\d+) godogs$`, thereAreGodogs)
 	sc.Step(`^I eat (\d+)$`, iEat)
 	sc.Step(`^there should be (\d+) remaining$`, thereShouldBeRemaining)
