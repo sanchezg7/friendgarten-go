@@ -12,4 +12,6 @@ type Msg struct {
 	gorm.Model
 	Title string
 	Body  string
+	To    string
+	From  string
 }
