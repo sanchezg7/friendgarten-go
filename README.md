@@ -17,6 +17,7 @@ Each feature slice decides for itself how to best implement the solution. The go
 Discovery of re-usable code will go in the `lib` folder.
 
 # Testing
+[Test Docs](https://go.dev/doc/tutorial/add-a-test)
 Behavior driven testing using [godog](https://github.com/cucumber/godog?tab=readme-ov-file)
 ```
 go test -v ./bdd

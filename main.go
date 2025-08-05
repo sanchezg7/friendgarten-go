@@ -46,7 +46,7 @@ func main() {
 		})
 	})
 
-	pingController := ping.NewController()
+	pingController := ping.NewController(db)
 	pingController.RegisterRoutes(router)
 	router.Run(":8080")
 }
