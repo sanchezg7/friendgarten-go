@@ -3,17 +3,26 @@ package main
 import (
 	"context"
 	"fmt"
+	"friendgarten-go/internal/features/message"
 	"github.com/gin-gonic/gin"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"net/http"
-	"thinking-of-u-go/internal/feature/ping"
 )
 
 type Product struct {
 	gorm.Model
 	Code  string
 	Price uint
+}
+
+/*
+*
+https://gorm.io/docs/migration.html#Auto-Migration
+*/
+func autoMigrateIsThisSafeInProd(db *gorm.DB) {
+	// provide the models you want to migrate
+	db.AutoMigrate(&message.Msg{})
 }
 
 func main() {
@@ -24,8 +33,7 @@ func main() {
 	}
 
 	ctx := context.Background()
-
-	db.AutoMigrate(&Product{})
+	autoMigrateIsThisSafeInProd(db)
 	err = gorm.G[Product](db).Create(ctx, &Product{Code: "D42", Price: 100})
 	// Create
 	err = gorm.G[Product](db).Create(ctx, &Product{Code: "D42", Price: 100})
@@ -46,7 +54,7 @@ func main() {
 		})
 	})
 
-	pingController := ping.NewController(db)
+	pingController := message.NewController(db)
 	pingController.RegisterRoutes(router)
 	router.Run(":8080")
 }
